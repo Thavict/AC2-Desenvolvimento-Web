@@ -1,0 +1,21 @@
+<h2>Lista de Tarefas</h2>
+
+    @if (tarefas.length === 0) {
+      <p>Nenhuma tarefa cadastrada.</p>
+    }
+
+    <ul>
+      @for (tarefa of tarefas; let i = $index; track tarefa) {
+        <li>
+          <span [style.text-decoration]="tarefa.concluida ? 'line-through' : 'none'">
+            {{ tarefa.descricao }}
+          </span>
+          <button (click)="concluir(i)" [disabled]="tarefa.concluida">Concluir</button>
+          <button (click)="remover(i)">Remover</button>
+        </li>
+      }
+    </ul>
+
+    <p>Total de tarefas: {{ tarefas.length }}</p>
+
+    <p><a routerLink="/">Voltar ao Cadastro</a></p>
